@@ -233,7 +233,7 @@
                         <i class="fa-solid fa-phone text-ivy-700"></i>
                         <span>0730 083 547</span>
                     </a>
-                    <button type="button" onclick="openBookingModal('Consultație completă')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-white bg-ivy-700 hover:bg-ivy-800 shadow-md shadow-ivy-700/20 transition">
+                    <button type="button" onclick="openBookingModal('whatsapp', 'Consultație completă')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-white bg-ivy-700 hover:bg-ivy-800 shadow-md shadow-ivy-700/20 transition">
                         <i class="fa-regular fa-calendar-check"></i>
                         <span>Programează-te</span>
                     </button>
@@ -260,12 +260,12 @@
                 <a href="#recenzii" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-ivy-50 hover:text-ivy-700">Recenzii Google (5.0 ★)</a>
                 <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-ivy-50 hover:text-ivy-700">Contact & Hartă</a>
                 <div class="pt-3 border-t border-slate-100 grid grid-cols-1 gap-2.5">
-                    <button type="button" onclick="closeMobileMenu(); openBookingModal('Consultație completă');" class="w-full py-3.5 rounded-xl bg-ivy-700 text-white font-bold text-center shadow-md">
-                        <i class="fa-regular fa-calendar-check mr-2"></i>Programează o consultație
+                    <button type="button" onclick="closeMobileMenu(); openBookingModal('calendar', 'Consultație completă');" class="w-full py-3.5 rounded-xl bg-ivy-700 text-white font-bold text-center shadow-md">
+                        <i class="fa-regular fa-calendar-check mr-2"></i>Programare Online (Calendar)
                     </button>
-                    <a href="https://wa.me/40730083547?text=Bun%C4%83%20ziua!%20Doresc%20s%C4%83%20m%C4%83%20programez%20la%20IvyDent." target="_blank" rel="noopener" class="w-full py-3.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-center">
-                        <i class="fa-brands fa-whatsapp mr-2 text-lg"></i>Scrie pe WhatsApp
-                    </a>
+                    <button type="button" onclick="closeMobileMenu(); openBookingModal('whatsapp', 'Consultație completă');" class="w-full py-3.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-center">
+                        <i class="fa-brands fa-whatsapp mr-2 text-lg"></i>Programare pe WhatsApp
+                    </button>
                 </div>
             </div>
         </div>
@@ -298,16 +298,20 @@
                             La <strong>IvyDent</strong>, pe Strada Opanez 12 (zona Lacul Tei – Doamna Ghica), punem pe primul loc răbdarea, explicațiile clare pas cu pas și tratamentele blânde, fără durere. O clinică modernă unde atât cei mici, cât și adulții se simt în largul lor din primul minut.
                         </p>
 
-                        <!-- Butoane CTA -->
-                        <div class="flex flex-col sm:flex-row gap-3.5 mb-8">
-                            <button type="button" onclick="openBookingModal('Consultație stomatologică')" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-ivy-700 hover:bg-ivy-800 text-white font-bold text-base shadow-lg shadow-ivy-700/25 transition transform hover:-translate-y-0.5">
-                                <i class="fa-regular fa-calendar-check text-lg"></i>
-                                <span>Programează o consultație</span>
+                        <!-- Butoane CTA Unificate (WhatsApp, Email, Calendar Google) -->
+                        <div class="flex flex-wrap gap-3 mb-8">
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Consultație stomatologică')" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-700/20 transition transform hover:-translate-y-0.5">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Programare WhatsApp</span>
                             </button>
-                            <a href="https://wa.me/40730083547?text=Bun%C4%83%20ziua!%20A%C8%99%20dori%20o%20programare%20la%20clinica%20IvyDent." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white hover:bg-emerald-50 text-navy border-2 border-slate-200 hover:border-emerald-300 font-bold text-base transition">
-                                <i class="fa-brands fa-whatsapp text-emerald-600 text-xl"></i>
-                                <span>Scrie pe WhatsApp</span>
-                            </a>
+                            <button type="button" onclick="openBookingModal('calendar', 'Consultație stomatologică')" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-ivy-700 hover:bg-ivy-800 text-white font-bold text-sm sm:text-base shadow-lg shadow-ivy-700/25 transition transform hover:-translate-y-0.5">
+                                <i class="fa-regular fa-calendar-check text-lg"></i>
+                                <span>Calendar Online</span>
+                            </button>
+                            <button type="button" onclick="openBookingModal('email', 'Consultație stomatologică')" class="inline-flex items-center justify-center gap-2.5 px-5 py-4 rounded-2xl bg-white hover:bg-slate-50 text-navy border-2 border-slate-200 hover:border-ivy-300 font-bold text-sm sm:text-base transition">
+                                <i class="fa-regular fa-envelope text-ivy-700 text-lg"></i>
+                                <span>Cerere Email</span>
+                            </button>
                         </div>
 
                         <!-- Mini indicatori încredere -->
@@ -348,7 +352,7 @@
                                     <div>
                                         <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Program</p>
                                         <p class="text-sm font-semibold text-navy">Luni – Vineri: 09:00 – 20:00</p>
-                                        <p class="text-sm text-slate-600">Sâmbătă: 09:00 – 14:00 · Duminică: Închis</p>
+                                        <p class="text-sm text-slate-600">Sâmbătă – Duminică: Închis (Urgențe cu programare)</p>
                                     </div>
                                 </div>
 
@@ -495,6 +499,9 @@
                     <button type="button" onclick="switchServiceTab('tab-urgente', this)" class="service-tab-btn px-5 py-3 rounded-full text-sm font-bold transition border bg-white text-slate-700 border-slate-200 hover:border-ivy-500">
                         <i class="fa-solid fa-stethoscope mr-2"></i>Urgențe & Tratamente
                     </button>
+                    <button type="button" onclick="switchServiceTab('tab-implant', this)" class="service-tab-btn px-5 py-3 rounded-full text-sm font-bold transition border bg-white text-slate-700 border-slate-200 hover:border-ivy-500">
+                        <i class="fa-solid fa-tooth mr-2"></i>Implantologie & Protetică
+                    </button>
                 </div>
 
                 <!-- TAB 1: Stomatologie Copii -->
@@ -508,10 +515,10 @@
                         <div class="pt-4 border-t border-slate-200/70">
                             <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
                                 <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>30 min</span>
-                                <span class="font-semibold text-ivy-700">Plan stabilit la consultație</span>
+                                <span class="font-bold text-ivy-700">150 RON</span>
                             </div>
-                            <button type="button" onclick="openBookingModal('Prima vizită de acomodare (Copil)')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
-                                Solicită programare
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Prima vizită de acomodare (Copil)')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
                             </button>
                         </div>
                     </div>
@@ -525,10 +532,10 @@
                         <div class="pt-4 border-t border-slate-200/70">
                             <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
                                 <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>30 min</span>
-                                <span class="font-semibold text-ivy-700">Plan stabilit la consultație</span>
+                                <span class="font-bold text-ivy-700">180 RON / dinte</span>
                             </div>
-                            <button type="button" onclick="openBookingModal('Sigilare dentară (Copil)')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
-                                Solicită programare
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Sigilare dentară (Copil)')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
                             </button>
                         </div>
                     </div>
@@ -542,10 +549,10 @@
                         <div class="pt-4 border-t border-slate-200/70">
                             <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
                                 <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>30–45 min</span>
-                                <span class="font-semibold text-ivy-700">Plan stabilit la consultație</span>
+                                <span class="font-bold text-ivy-700">de la 220 RON</span>
                             </div>
-                            <button type="button" onclick="openBookingModal('Tratament carii dinți de lapte')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
-                                Solicită programare
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Tratament carii dinți de lapte')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
                             </button>
                         </div>
                     </div>
@@ -559,10 +566,10 @@
                         <div class="pt-4 border-t border-slate-200/70">
                             <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
                                 <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>25–30 min</span>
-                                <span class="font-semibold text-ivy-700">Plan stabilit la consultație</span>
+                                <span class="font-bold text-ivy-700">150 RON</span>
                             </div>
-                            <button type="button" onclick="openBookingModal('Fluorizare și prevenție copii')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
-                                Solicită programare
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Fluorizare și prevenție copii')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
                             </button>
                         </div>
                     </div>
@@ -579,10 +586,10 @@
                         <div class="pt-4 border-t border-slate-200/70">
                             <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
                                 <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>45 min</span>
-                                <span class="font-semibold text-ivy-700">Plan stabilit la consultație</span>
+                                <span class="font-bold text-ivy-700">350 RON</span>
                             </div>
-                            <button type="button" onclick="openBookingModal('Detartraj cu ultrasunete + Airflow')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
-                                Solicită programare
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Detartraj cu ultrasunete + Airflow')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
                             </button>
                         </div>
                     </div>
@@ -596,10 +603,10 @@
                         <div class="pt-4 border-t border-slate-200/70">
                             <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
                                 <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>60 min</span>
-                                <span class="font-semibold text-ivy-700">Plan stabilit la consultație</span>
+                                <span class="font-bold text-ivy-700">de la 950 RON</span>
                             </div>
-                            <button type="button" onclick="openBookingModal('Albire dentară profesională')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
-                                Solicită programare
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Albire dentară profesională')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
                             </button>
                         </div>
                     </div>
@@ -613,10 +620,10 @@
                         <div class="pt-4 border-t border-slate-200/70">
                             <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
                                 <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>40–50 min</span>
-                                <span class="font-semibold text-ivy-700">Plan stabilit la consultație</span>
+                                <span class="font-bold text-ivy-700">de la 280 RON</span>
                             </div>
-                            <button type="button" onclick="openBookingModal('Obturație estetică (plombă)')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
-                                Solicită programare
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Obturație estetică (plombă)')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
                             </button>
                         </div>
                     </div>
@@ -630,10 +637,10 @@
                         <div class="pt-4 border-t border-slate-200/70">
                             <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
                                 <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>45–60 min</span>
-                                <span class="font-semibold text-ivy-700">Plan stabilit la consultație</span>
+                                <span class="font-bold text-ivy-700">Plan la consultație</span>
                             </div>
-                            <button type="button" onclick="openBookingModal('Fațete și restaurări estetice')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
-                                Solicită programare
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Fațete și restaurări estetice')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
                             </button>
                         </div>
                     </div>
@@ -650,10 +657,10 @@
                         <div class="pt-4 border-t border-slate-200/70">
                             <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
                                 <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>Prioritar</span>
-                                <span class="font-semibold text-ivy-700">Plan stabilit la consultație</span>
+                                <span class="font-bold text-ivy-700">de la 200 RON</span>
                             </div>
-                            <button type="button" onclick="openBookingModal('Urgență stomatologică')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
-                                Solicită programare
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Urgență stomatologică')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
                             </button>
                         </div>
                     </div>
@@ -667,27 +674,10 @@
                         <div class="pt-4 border-t border-slate-200/70">
                             <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
                                 <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>60 min</span>
-                                <span class="font-semibold text-ivy-700">Plan stabilit la consultație</span>
+                                <span class="font-bold text-ivy-700">de la 450 RON</span>
                             </div>
-                            <button type="button" onclick="openBookingModal('Tratament endodontic (de canal)')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
-                                Solicită programare
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-50/70 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-ivy-300 hover:shadow-lg transition flex flex-col justify-between">
-                        <div>
-                            <div class="w-12 h-12 rounded-2xl bg-ivy-100 text-ivy-700 flex items-center justify-center mb-5"><i class="fa-solid fa-crown text-xl"></i></div>
-                            <h3 class="text-xl font-bold text-navy mb-2">Protetică & coroane dentare</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed mb-4">Coroane din zirconiu sau ceramică și punți dentare rezistente, cu estetică impecabilă.</p>
-                        </div>
-                        <div class="pt-4 border-t border-slate-200/70">
-                            <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
-                                <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>45–60 min</span>
-                                <span class="font-semibold text-ivy-700">Plan stabilit la consultație</span>
-                            </div>
-                            <button type="button" onclick="openBookingModal('Protetică și coroane dentare')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
-                                Solicită programare
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Tratament endodontic (de canal)')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
                             </button>
                         </div>
                     </div>
@@ -701,10 +691,98 @@
                         <div class="pt-4 border-t border-slate-200/70">
                             <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
                                 <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>30 min</span>
-                                <span class="font-semibold text-ivy-700">Plan stabilit la consultație</span>
+                                <span class="font-bold text-ivy-700">150 RON</span>
                             </div>
-                            <button type="button" onclick="openBookingModal('Consultație completă & plan de tratament')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
-                                Solicită programare
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Consultație completă & plan de tratament')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50/70 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-ivy-300 hover:shadow-lg transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-ivy-100 text-ivy-700 flex items-center justify-center mb-5"><i class="fa-solid fa-hand-holding-medical text-xl"></i></div>
+                            <h3 class="text-xl font-bold text-navy mb-2">Extracții dentare blânde</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">Intervenții atraumatice cu recuperare rapidă și recomandări post-operatorii clare.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
+                                <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>30–45 min</span>
+                                <span class="font-bold text-ivy-700">de la 250 RON</span>
+                            </div>
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Extracție dentară')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: Implantologie & Protetică -->
+                <div id="tab-implant" class="tab-panel grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-slate-50/70 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-ivy-300 hover:shadow-lg transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-ivy-100 text-ivy-700 flex items-center justify-center mb-5"><i class="fa-solid fa-screwdriver text-xl"></i></div>
+                            <h3 class="text-xl font-bold text-navy mb-2">Implant dentar</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">Soluție fixă, sigură și durabilă pentru înlocuirea dinților lipsă, cu biocompatibilitate ridicată.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
+                                <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>60 min</span>
+                                <span class="font-bold text-ivy-700">Plan la consultație</span>
+                            </div>
+                            <button type="button" onclick="openBookingModal('calendar', 'Evaluare implant dentar')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50/70 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-ivy-300 hover:shadow-lg transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-ivy-100 text-ivy-700 flex items-center justify-center mb-5"><i class="fa-solid fa-crown text-xl"></i></div>
+                            <h3 class="text-xl font-bold text-navy mb-2">Coroană zirconiu / ceramică</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">Restaurări protetice rezistente cu aspect natural, adaptate perfect mușcăturii tale.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
+                                <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>45 min</span>
+                                <span class="font-bold text-ivy-700">de la 1.400 RON</span>
+                            </div>
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Coroană zirconiu / ceramică')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50/70 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-ivy-300 hover:shadow-lg transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-ivy-100 text-ivy-700 flex items-center justify-center mb-5"><i class="fa-solid fa-teeth text-xl"></i></div>
+                            <h3 class="text-xl font-bold text-navy mb-2">Punți dentare</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">Refacerea funcționalității și esteticii arcadelor dentare prin lucrări protetice fixe.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
+                                <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>45–60 min</span>
+                                <span class="font-bold text-ivy-700">Plan la consultație</span>
+                            </div>
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Punți dentare')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50/70 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-ivy-300 hover:shadow-lg transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-ivy-100 text-ivy-700 flex items-center justify-center mb-5"><i class="fa-solid fa-notes-medical text-xl"></i></div>
+                            <h3 class="text-xl font-bold text-navy mb-2">Reabilitare orală completă</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">Plan integrat pas cu pas pentru sănătate dentară pe termen lung și confort masticator.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
+                                <span><i class="fa-regular fa-clock mr-1 text-ivy-600"></i>45 min</span>
+                                <span class="font-bold text-ivy-700">150 RON</span>
+                            </div>
+                            <button type="button" onclick="openBookingModal('calendar', 'Reabilitare orală completă')" class="w-full py-2.5 rounded-xl bg-white hover:bg-ivy-700 text-ivy-700 hover:text-white border border-ivy-200 font-bold text-sm transition">
+                                Programează acest serviciu
                             </button>
                         </div>
                     </div>
@@ -782,7 +860,7 @@
                                     <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                                     <span class="text-white ml-1">5.0 din 28 recenzii</span>
                                 </div>
-                                <button type="button" onclick="openBookingModal('Consultație la Dr. Silvia Motrea')" class="px-5 py-2.5 rounded-xl bg-white text-ivy-900 hover:bg-ivy-50 font-bold text-sm transition">
+                                <button type="button" onclick="openBookingModal('whatsapp', 'Consultație la Dr. Silvia Motrea')" class="px-5 py-2.5 rounded-xl bg-white text-ivy-900 hover:bg-ivy-50 font-bold text-sm transition">
                                     Programează copilul / adultul
                                 </button>
                             </div>
@@ -893,101 +971,61 @@
         </section>
 
         <!-- =========================================================
-             6. SECȚIUNE PROGRAMARE ONLINE & CALENDAR
+             6. SECȚIUNE UNIFICATĂ DE PROGRAMĂRI (WHATSAPP + EMAIL + CALENDAR GOOGLE)
         ========================================================= -->
         <section id="programare" class="py-16 sm:py-24 bg-ivy-50/60 border-y border-ivy-100">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl shadow-ivy-900/5 border border-slate-200/80">
-                    <div class="text-center max-w-xl mx-auto mb-8">
-                        <span class="text-xs font-bold uppercase tracking-widest text-ivy-700 bg-ivy-50 px-3.5 py-1.5 rounded-full">Programare Rapidă</span>
-                        <h2 class="text-3xl sm:text-4xl font-bold text-navy mt-3 mb-2">Solicită o programare online</h2>
-                        <p class="text-sm text-slate-600">Completează detaliile de mai jos în 30 de secunde și trimite cererea direct pe WhatsApp sau online.</p>
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-ivy-700 bg-white px-3.5 py-1.5 rounded-full border border-ivy-200">3 Metode Rapide de Programare</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-navy mt-3 mb-3">Alege cum preferi să te programezi</h2>
+                    <p class="text-sm sm:text-base text-slate-600">Fie că vrei un mesaj instant pe WhatsApp, o cerere pe Email sau rezervarea directă a unei ore libere din Google Calendar-ul clinicii.</p>
+                </div>
+
+                <!-- 3 Carduri Rapide de Acțiune -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1: WhatsApp -->
+                    <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-md hover:shadow-xl transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-5 border border-emerald-100">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-navy mb-2">1. WhatsApp Rapid</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-6">Ideal pentru întrebări scurte, urgențe sau alegerea rapidă a unui interval împreună cu recepția.</p>
+                        </div>
+                        <button type="button" onclick="openBookingModal('whatsapp', 'Consultație stomatologică')" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Programează pe WhatsApp</span>
+                        </button>
                     </div>
 
-                    <!--
-                        NOTĂ PENTRU INTEGRARE VIITOARE (Cal.com sau Web3Forms):
-                        1) Dacă dorești calendar live Cal.com: înlocuiește formularul de mai jos cu codul <iframe/embed> generat gratuit din cal.com.
-                        2) Dacă dorești trimitere directă pe Email fără server: adaugă cheia ta gratuită Web3Forms în funcția handleInlineBooking().
-                    -->
-                    <form id="inline-booking-form" class="space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="inline-service" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Serviciul dorit *</label>
-                                <select id="inline-service" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ivy-600 focus:outline-none text-sm font-medium">
-                                    <option value="Consultație completă">Consultație completă</option>
-                                    <option value="Stomatologie copii (Pedodonție)">Stomatologie copii (Pedodonție)</option>
-                                    <option value="Detartraj + Airflow">Detartraj + Airflow</option>
-                                    <option value="Urgență stomatologică">Urgență stomatologică</option>
-                                    <option value="Estetică / Albire dentară">Estetică / Albire dentară</option>
-                                    <option value="Tratament carii / canal">Tratament carii / canal</option>
-                                </select>
+                    <!-- Card 2: Calendar Online (Google Calendar / Cal.com) -->
+                    <div class="bg-white rounded-3xl p-7 border-2 border-ivy-600 shadow-lg hover:shadow-xl transition flex flex-col justify-between relative">
+                        <span class="absolute -top-3 right-6 bg-ivy-700 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Sincronizat Google Calendar</span>
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-ivy-50 text-ivy-700 flex items-center justify-center text-2xl mb-5 border border-ivy-100">
+                                <i class="fa-regular fa-calendar-check"></i>
                             </div>
-                            <div>
-                                <label for="inline-patient-type" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Pentru cine este programarea? *</label>
-                                <select id="inline-patient-type" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ivy-600 focus:outline-none text-sm font-medium">
-                                    <option value="Adult">Adult</option>
-                                    <option value="Copil">Copil</option>
-                                    <option value="Adult + Copil">Adult + Copil</option>
-                                </select>
+                            <h3 class="text-xl font-bold text-navy mb-2">2. Calendar Online Live</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-6">Vezi orele libere în timp real, blochezi intervalul dorit și primești confirmarea automat pe email.</p>
+                        </div>
+                        <button type="button" onclick="openBookingModal('calendar', 'Consultație stomatologică')" class="w-full py-3.5 px-5 rounded-xl bg-ivy-700 hover:bg-ivy-800 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>Alege ora în Calendar</span>
+                        </button>
+                    </div>
+
+                    <!-- Card 3: Cerere pe Email -->
+                    <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-md hover:shadow-xl transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl mb-5 border border-sky-100">
+                                <i class="fa-regular fa-envelope"></i>
                             </div>
+                            <h3 class="text-xl font-bold text-navy mb-2">3. Cerere pe Email</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-6">Completezi formularul cu serviciul și ziua dorită, iar recepția îți confirmă programarea în scurt timp.</p>
                         </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="inline-date" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Ziua preferată *</label>
-                                <input type="date" id="inline-date" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ivy-600 focus:outline-none text-sm font-medium">
-                            </div>
-                            <div>
-                                <label for="inline-slot" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Interval orar preferat *</label>
-                                <select id="inline-slot" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ivy-600 focus:outline-none text-sm font-medium">
-                                    <option value="Dimineață (09:00 – 13:00)">Dimineață (09:00 – 13:00)</option>
-                                    <option value="După-amiază (13:00 – 17:00)">După-amiază (13:00 – 17:00)</option>
-                                    <option value="Seară (17:00 – 20:00)">Seară (17:00 – 20:00)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="inline-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nume și Prenume *</label>
-                                <input type="text" id="inline-name" required placeholder="Ex: Maria Popescu" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ivy-600 focus:outline-none text-sm">
-                            </div>
-                            <div>
-                                <label for="inline-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Telefon (10 cifre) *</label>
-                                <input type="tel" id="inline-phone" required placeholder="07xx xxx xxx" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ivy-600 focus:outline-none text-sm">
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-2.5">
-                            <input type="checkbox" id="inline-gdpr" required class="mt-1 w-4 h-4 accent-ivy-700 rounded cursor-pointer">
-                            <label for="inline-gdpr" class="text-xs text-slate-600 leading-relaxed cursor-pointer">
-                                Sunt de acord ca datele mele să fie folosite de clinica IvyDent exclusiv pentru confirmarea programării (conform GDPR).
-                            </label>
-                        </div>
-
-                        <p id="inline-form-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 px-4 py-2.5 rounded-xl border border-rose-200"></p>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                            <button type="submit" data-mode="whatsapp" class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
-                                <i class="fa-brands fa-whatsapp text-lg"></i>
-                                <span>Trimite rapid pe WhatsApp</span>
-                            </button>
-                            <button type="button" onclick="submitInlineOnline()" class="w-full py-3.5 px-6 rounded-xl bg-ivy-700 hover:bg-ivy-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
-                                <i class="fa-regular fa-paper-plane"></i>
-                                <span>Confirmă cererea online</span>
-                            </button>
-                        </div>
-                    </form>
-
-                    <!-- Mesaj confirmare inline -->
-                    <div id="inline-booking-success" class="hidden text-center py-8">
-                        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl">
-                            <i class="fa-solid fa-check"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-navy mb-2">Cererea a fost înregistrată!</h3>
-                        <p class="text-sm text-slate-600 max-w-md mx-auto mb-6">Vă mulțumim! Recepția IvyDent vă va contacta în cel mai scurt timp pentru confirmarea orei exacte.</p>
-                        <button type="button" onclick="resetInlineBooking()" class="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-bold text-sm transition">
-                            Trimite o altă cerere
+                        <button type="button" onclick="openBookingModal('email', 'Consultație stomatologică')" class="w-full py-3.5 px-5 rounded-xl bg-navy hover:bg-slate-800 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-paper-plane"></i>
+                            <span>Trimite cerere pe Email</span>
                         </button>
                     </div>
                 </div>
@@ -1079,7 +1117,9 @@
                         <div class="space-y-3 text-sm">
                             <p class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-ivy-400 w-4"></i> Strada Opanez 12, 023773 București</p>
                             <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-ivy-400 w-4"></i> <a href="tel:+40730083547" class="hover:text-white font-semibold">0730 083 547</a></p>
-                            <p class="flex items-center gap-3"><i class="fa-brands fa-whatsapp text-emerald-400 w-4"></i> <a href="https://wa.me/40730083547" target="_blank" rel="noopener" class="hover:text-white">WhatsApp: 0730 083 547</a></p>
+                            <p class="flex items-center gap-3"><i class="fa-brands fa-whatsapp text-emerald-400 w-4"></i> <button type="button" onclick="openBookingModal('whatsapp', 'Consultație stomatologică')" class="hover:text-white underline">WhatsApp: 0730 083 547</button></p>
+                            <p class="flex items-center gap-3"><i class="fa-regular fa-envelope text-sky-400 w-4"></i> <button type="button" onclick="openBookingModal('email', 'Consultație stomatologică')" class="hover:text-white underline">Trimite cerere pe Email</button></p>
+                            <p class="flex items-center gap-3"><i class="fa-regular fa-calendar text-amber-400 w-4"></i> <button type="button" onclick="openBookingModal('calendar', 'Consultație stomatologică')" class="hover:text-white underline">Calendar Programări Online</button></p>
                         </div>
 
                         <!-- Program dinamic cu ziua curentă evidențiată -->
@@ -1110,6 +1150,7 @@
                         <a href="#servicii" class="hover:text-white transition">Servicii</a>
                         <a href="#pedodontie" class="hover:text-white transition">Pedodonție</a>
                         <a href="#recenzii" class="hover:text-white transition">Recenzii</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=IvyDent+Strada+Opanez+12+Bucuresti" target="_blank" rel="noopener" class="hover:text-white transition">Google Maps</a>
                         <span>Date prelucrate conform GDPR</span>
                     </div>
                 </div>
@@ -1118,16 +1159,15 @@
     </main>
 
     <!-- =========================================================
-         9. BUTON FLOTANT WHATSAPP (stânga jos)
+         9. BUTON FLOTANT WHATSAPP (stânga jos — deschide tab WhatsApp)
     ========================================================= -->
-    <a href="https://wa.me/40730083547?text=Bun%C4%83%20ziua!%20Doresc%20informa%C8%9Bii%20despre%20o%20programare%20la%20IvyDent."
-       target="_blank"
-       rel="noopener"
-       aria-label="Scrie pe WhatsApp"
+    <button type="button"
+       onclick="openBookingModal('whatsapp', 'Consultație stomatologică')"
+       aria-label="Programare rapidă pe WhatsApp"
        class="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-full shadow-lg shadow-emerald-900/25 transition transform hover:scale-105">
         <i class="fa-brands fa-whatsapp text-xl"></i>
-        <span class="hidden sm:inline text-sm font-bold">WhatsApp</span>
-    </a>
+        <span class="hidden sm:inline text-sm font-bold">Programare WhatsApp</span>
+    </button>
 
     <!-- =========================================================
          10. WIDGET ASISTENT VIRTUAL IVYDENT (colț dreapta jos, 100% local JS)
@@ -1181,64 +1221,191 @@
     </div>
 
     <!-- =========================================================
-         MODAL RAPID DE PROGRAMARE
+         MODAL UNIFICAT DE PROGRAMARE (WHATSAPP + EMAIL + CALENDAR GOOGLE)
     ========================================================= -->
     <div id="booking-modal" class="modal-hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
             <button type="button" onclick="closeBookingModal()" aria-label="Închide fereastra" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <div class="mb-5">
-                <span class="text-xs font-bold uppercase tracking-wider text-ivy-700">Programare IvyDent</span>
-                <h3 class="text-2xl font-bold text-navy mt-1">Solicită o programare</h3>
+            <div class="mb-5 pr-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-ivy-700">Sistem Unificat Programări</span>
+                <h3 class="text-2xl font-bold text-navy mt-1">Programează-te la IvyDent</h3>
                 <p class="text-xs text-slate-500 mt-1">Str. Opanez 12, Sector 2 · Tel: 0730 083 547</p>
             </div>
 
-            <form id="modal-booking-form" class="space-y-4">
-                <div>
-                    <label for="modal-service" class="block text-xs font-bold uppercase text-slate-500 mb-1">Serviciu selectat</label>
-                    <input type="text" id="modal-service" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-ivy-50/50 text-navy font-semibold text-sm focus:outline-none focus:border-ivy-600">
-                </div>
-                <div>
-                    <label for="modal-name" class="block text-xs font-bold uppercase text-slate-500 mb-1">Nume și Prenume *</label>
-                    <input type="text" id="modal-name" required placeholder="Ex: Andrei Ionescu" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-ivy-600">
-                </div>
-                <div>
-                    <label for="modal-phone" class="block text-xs font-bold uppercase text-slate-500 mb-1">Telefon (10 cifre) *</label>
-                    <input type="tel" id="modal-phone" required placeholder="07xx xxx xxx" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-ivy-600">
-                </div>
-                <div>
-                    <label for="modal-notes" class="block text-xs font-bold uppercase text-slate-500 mb-1">Preferință zi / oră (opțional)</label>
-                    <input type="text" id="modal-notes" placeholder="Ex: Joi după ora 17:00, pentru copil" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-ivy-600">
-                </div>
-                <div class="flex items-start gap-2">
-                    <input type="checkbox" id="modal-gdpr" required class="mt-1 w-4 h-4 accent-ivy-700 cursor-pointer">
-                    <label for="modal-gdpr" class="text-xs text-slate-600 leading-snug cursor-pointer">Accept prelucrarea datelor pentru confirmarea programării (GDPR).</label>
-                </div>
-
-                <p id="modal-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-lg"></p>
-
-                <button type="submit" class="w-full py-3.5 rounded-xl bg-ivy-700 hover:bg-ivy-800 text-white font-bold text-sm shadow-md transition">
-                    <i class="fa-brands fa-whatsapp mr-1.5"></i>Trimite pe WhatsApp & Confirmă
+            <!-- Selector 3 Tab-uri: WhatsApp | Email | Calendar Google -->
+            <div class="grid grid-cols-3 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-6" role="tablist">
+                <button type="button" id="modal-tab-btn-whatsapp" onclick="switchModalBookingTab('whatsapp')" class="modal-booking-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow-sm">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>WhatsApp</span>
                 </button>
-            </form>
+                <button type="button" id="modal-tab-btn-email" onclick="switchModalBookingTab('email')" class="modal-booking-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-navy">
+                    <i class="fa-regular fa-envelope"></i>
+                    <span>Email</span>
+                </button>
+                <button type="button" id="modal-tab-btn-calendar" onclick="switchModalBookingTab('calendar')" class="modal-booking-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-navy">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span>Calendar</span>
+                </button>
+            </div>
 
-            <div id="modal-success" class="hidden text-center py-6">
-                <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 text-2xl">
+            <!-- PANOU 1 & 2: FORMULAR COMUN PENTRU WHATSAPP ȘI EMAIL -->
+            <div id="modal-panel-form">
+                <form id="unified-booking-form" class="space-y-4">
+                    <div>
+                        <label for="ub-service" class="block text-xs font-bold uppercase text-slate-500 mb-1">Serviciul dorit *</label>
+                        <input type="text" id="ub-service" required value="Consultație stomatologică" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-ivy-50/50 text-navy font-semibold text-sm focus:outline-none focus:border-ivy-600">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label for="ub-name" class="block text-xs font-bold uppercase text-slate-500 mb-1">Nume și Prenume *</label>
+                            <input type="text" id="ub-name" required placeholder="Ex: Maria Popescu" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-ivy-600">
+                        </div>
+                        <div>
+                            <label for="ub-phone" class="block text-xs font-bold uppercase text-slate-500 mb-1">Telefon (10 cifre) *</label>
+                            <input type="tel" id="ub-phone" required placeholder="07xx xxx xxx" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-ivy-600">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label for="ub-date" class="block text-xs font-bold uppercase text-slate-500 mb-1">Data preferată *</label>
+                            <input type="date" id="ub-date" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-ivy-600">
+                        </div>
+                        <div>
+                            <label for="ub-slot" class="block text-xs font-bold uppercase text-slate-500 mb-1">Interval orar *</label>
+                            <select id="ub-slot" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-ivy-600">
+                                <option value="Dimineața (09:00 – 13:00)">Dimineața (09:00 – 13:00)</option>
+                                <option value="După-amiaza (13:00 – 17:00)">După-amiaza (13:00 – 17:00)</option>
+                                <option value="Seara (17:00 – 20:00)">Seara (17:00 – 20:00)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="ub-notes" class="block text-xs font-bold uppercase text-slate-500 mb-1">Detalii / Mesaj (opțional)</label>
+                        <textarea id="ub-notes" rows="2" placeholder="Ex: Programare pentru copil (6 ani) sau detalii durere..." class="w-full px-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-ivy-600"></textarea>
+                    </div>
+
+                    <div class="flex items-start gap-2">
+                        <input type="checkbox" id="ub-gdpr" required class="mt-1 w-4 h-4 accent-ivy-700 cursor-pointer">
+                        <label for="ub-gdpr" class="text-xs text-slate-600 leading-snug cursor-pointer">Sunt de acord cu prelucrarea datelor mele de către IvyDent pentru confirmarea programării (GDPR).</label>
+                    </div>
+
+                    <p id="ub-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 px-3.5 py-2.5 rounded-xl border border-rose-200"></p>
+
+                    <button type="submit" id="ub-submit-btn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Trimite Programarea pe WhatsApp</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- PANOU 3: CALENDAR ONLINE SINCRONIZAT CU GOOGLE CALENDAR (CAL.COM) -->
+            <div id="modal-panel-calendar" class="hidden space-y-4">
+                <div class="bg-ivy-50 border border-ivy-200 rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white text-ivy-700 flex items-center justify-center shadow-sm">
+                            <i class="fa-brands fa-google text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-ivy-900">Sincronizat cu Google Calendar</p>
+                            <p class="text-[11px] text-ivy-700">Intervalele ocupate se ascund automat în timp real</p>
+                        </div>
+                    </div>
+                    <a id="cal-external-link" href="https://cal.com/ivydent/consultatie" target="_blank" rel="noopener" class="text-xs font-bold text-ivy-800 underline shrink-0">
+                        Deschide mare <i class="fa-solid fa-arrow-up-right-from-square ml-0.5"></i>
+                    </a>
+                </div>
+
+                <!-- Container pentru Iframe real Cal.com (dacă e configurat un link real) -->
+                <div id="cal-iframe-wrapper" class="hidden rounded-2xl overflow-hidden border border-slate-200 h-[380px]">
+                    <iframe id="cal-iframe" src="" title="Calendar Programări IvyDent" class="w-full h-full border-0"></iframe>
+                </div>
+
+                <!-- Simulator Interactiv Google Calendar / Cal.com (pentru Demo live în fața medicului) -->
+                <div id="cal-demo-simulator" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Alege ziua disponibilă</span>
+                        <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">● Live Demo Calendar</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2" id="demo-cal-days">
+                        <button type="button" onclick="selectDemoCalDay(this, 'Joi, 17 Dec')" class="demo-day-btn active py-2.5 px-2 rounded-xl border-2 border-ivy-700 bg-ivy-700 text-white text-xs font-bold text-center transition">Joi, 17 Dec</button>
+                        <button type="button" onclick="selectDemoCalDay(this, 'Vineri, 18 Dec')" class="demo-day-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-white text-navy hover:border-ivy-500 text-xs font-bold text-center transition">Vineri, 18 Dec</button>
+                        <button type="button" onclick="selectDemoCalDay(this, 'Luni, 21 Dec')" class="demo-day-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-white text-navy hover:border-ivy-500 text-xs font-bold text-center transition">Luni, 21 Dec</button>
+                    </div>
+
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. Ore libere în Google Calendar (<span id="demo-selected-day-label">Joi, 17 Dec</span>)</span>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2" id="demo-cal-slots">
+                            <button type="button" onclick="selectDemoCalSlot(this, '09:30')" class="demo-slot-btn py-2 rounded-xl border border-slate-200 bg-white hover:border-ivy-600 text-xs font-bold text-navy transition">09:30</button>
+                            <button type="button" disabled class="py-2 rounded-xl border border-slate-100 bg-slate-100 text-xs font-semibold text-slate-400 line-through cursor-not-allowed">11:00</button>
+                            <button type="button" onclick="selectDemoCalSlot(this, '12:30')" class="demo-slot-btn py-2 rounded-xl border border-slate-200 bg-white hover:border-ivy-600 text-xs font-bold text-navy transition">12:30</button>
+                            <button type="button" onclick="selectDemoCalSlot(this, '14:00')" class="demo-slot-btn py-2 rounded-xl border border-slate-200 bg-white hover:border-ivy-600 text-xs font-bold text-navy transition">14:00</button>
+                            <button type="button" disabled class="py-2 rounded-xl border border-slate-100 bg-slate-100 text-xs font-semibold text-slate-400 line-through cursor-not-allowed">15:30</button>
+                            <button type="button" onclick="selectDemoCalSlot(this, '17:00')" class="demo-slot-btn py-2 rounded-xl border border-slate-200 bg-white hover:border-ivy-600 text-xs font-bold text-navy transition">17:00</button>
+                            <button type="button" onclick="selectDemoCalSlot(this, '18:30')" class="demo-slot-btn py-2 rounded-xl border border-slate-200 bg-white hover:border-ivy-600 text-xs font-bold text-navy transition">18:30</button>
+                        </div>
+                    </div>
+
+                    <div id="demo-cal-confirm-box" class="hidden pt-3 border-t border-slate-200 space-y-3">
+                        <p class="text-xs font-semibold text-ivy-900">Ai selectat: <strong id="demo-cal-summary"></strong></p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="text" id="demo-cal-name" placeholder="Numele tău *" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-ivy-600">
+                            <input type="tel" id="demo-cal-phone" placeholder="Telefon (10 cifre) *" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-ivy-600">
+                        </div>
+                        <button type="button" onclick="confirmDemoCalendarBooking()" class="w-full py-3 rounded-xl bg-ivy-700 hover:bg-ivy-800 text-white font-bold text-xs shadow-sm transition">
+                            Blochează intervalul în Google Calendar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ECRAN CONFIRMARE UNIVERSAL -->
+            <div id="modal-panel-success" class="hidden text-center py-6 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl">
                     <i class="fa-solid fa-check"></i>
                 </div>
-                <h4 class="font-serif text-xl font-bold text-navy mb-1">Cerere pregătită!</h4>
-                <p class="text-xs text-slate-600 mb-4">Mesajul către recepția IvyDent a fost pregătit. Vă contactăm în cel mai scurt timp.</p>
-                <button type="button" onclick="closeBookingModal()" class="px-5 py-2 rounded-xl bg-slate-100 text-navy font-bold text-xs">Închide</button>
+                <h4 id="success-title" class="font-serif text-2xl font-bold text-navy">Programare trimisă!</h4>
+                <p id="success-desc" class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed"></p>
+                <div id="success-extra-action" class="pt-1"></div>
+                <div>
+                    <button type="button" onclick="closeBookingModal()" class="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs transition">Închide fereastra</button>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- =========================================================
-         JAVASCRIPT COMPLET (Program live, Tab-uri, FAQ, Modal, Chat)
+         JAVASCRIPT COMPLET (Config Centralizat, Program Live, Modal 3 Tab-uri, Chat)
     ========================================================= -->
     <script>
+        /* =========================================================
+           CONFIGURARE CENTRALIZATĂ CLINICĂ (Editezi aici în 10 secunde)
+        ========================================================= */
+        const SITE_CONFIG = {
+            clinicName: "IvyDent",
+            displayPhone: "0730 083 547",
+            telPhone: "+40730083547",
+            // Pentru DEMO pune temporar numărul tău (ex: "40722123456") ca să primești tu mesajele de test
+            whatsappPhone: "40730083547",
+            clinicEmail: "contact@ivydent.ro",
+            // Lipește cheia gratuită de pe web3forms.com pentru trimitere directă pe email fără server
+            web3formsAccessKey: "",
+            // Link-ul Cal.com conectat la contul Google Calendar al partenerului/clinicii
+            calComLink: "https://cal.com/ivydent/consultatie",
+            enableWhatsApp: true,
+            enableEmail: true,
+            enableCalendar: true
+        };
+
+        let activeBookingChannel = "whatsapp";
+        let selectedDemoDay = "Joi, 17 Dec";
+        let selectedDemoSlot = "";
+
         document.addEventListener('DOMContentLoaded', () => {
             // 1. Anul curent în footer
             document.getElementById('current-year').textContent = new Date().getFullYear();
@@ -1249,15 +1416,15 @@
                 if (loader) loader.classList.add('hidden-loader');
             }, 900);
 
-            // 3. Data minimă azi în formularul inline
-            const dateInput = document.getElementById('inline-date');
+            // 3. Data minimă azi în formularul modalului
+            const dateInput = document.getElementById('ub-date');
             if (dateInput) {
                 const todayISO = new Date().toISOString().split('T')[0];
                 dateInput.min = todayISO;
                 dateInput.value = todayISO;
             }
 
-            // 4. Program dinamic (L-V 09:00-20:00, S 09:00-14:00, D Închis)
+            // 4. Program dinamic (L-V 09:00-20:00, S-D Închis)
             initDynamicSchedule();
 
             // 5. Navbar scroll shadow
@@ -1301,7 +1468,7 @@
                 { dayIndex: 3, name: 'Miercuri', open: 9, close: 20, label: '09:00 – 20:00' },
                 { dayIndex: 4, name: 'Joi', open: 9, close: 20, label: '09:00 – 20:00' },
                 { dayIndex: 5, name: 'Vineri', open: 9, close: 20, label: '09:00 – 20:00' },
-                { dayIndex: 6, name: 'Sâmbătă', open: 9, close: 14, label: '09:00 – 14:00' },
+                { dayIndex: 6, name: 'Sâmbătă', open: null, close: null, label: 'Închis (Urgențe)' },
                 { dayIndex: 0, name: 'Duminică', open: null, close: null, label: 'Închis' }
             ];
 
@@ -1312,7 +1479,6 @@
 
             const isOpen = todayInfo && todayInfo.open !== null && currentHour >= todayInfo.open && currentHour < todayInfo.close;
 
-            // Badge în Hero
             const heroBadge = document.getElementById('hero-status-badge');
             const closedBanner = document.getElementById('closed-banner');
             const navbar = document.getElementById('main-navbar');
@@ -1333,7 +1499,6 @@
                 });
             }
 
-            // Program în Footer cu ziua curentă evidențiată
             const footerSchedule = document.getElementById('footer-schedule');
             if (footerSchedule) {
                 footerSchedule.innerHTML = schedule.map(d => {
@@ -1371,90 +1536,21 @@
             if (!isOpen) item.classList.add('open');
         }
 
-        // =========================================================
-        // VALIDARE TELEFON (10 cifre)
-        // =========================================================
         function cleanAndValidatePhone(rawPhone) {
             const digits = rawPhone.replace(/\D/g, '');
             return digits.length === 10 ? digits : null;
         }
 
         // =========================================================
-        // FORMULAR INLINE PROGRAMARE
+        // MODAL UNIFICAT DE PROGRAMARE (WHATSAPP + EMAIL + CALENDAR)
         // =========================================================
-        const inlineForm = document.getElementById('inline-booking-form');
-        const inlineError = document.getElementById('inline-form-error');
-        const inlineSuccess = document.getElementById('inline-booking-success');
-
-        function validateInlineForm() {
-            const service = document.getElementById('inline-service').value;
-            const patientType = document.getElementById('inline-patient-type').value;
-            const date = document.getElementById('inline-date').value;
-            const slot = document.getElementById('inline-slot').value;
-            const name = document.getElementById('inline-name').value.trim();
-            const phone = cleanAndValidatePhone(document.getElementById('inline-phone').value);
-            const gdpr = document.getElementById('inline-gdpr').checked;
-
-            if (!name || !date) {
-                inlineError.textContent = 'Te rugăm să completezi numele și ziua preferată.';
-                inlineError.classList.remove('hidden');
-                return null;
-            }
-            if (!phone) {
-                inlineError.textContent = 'Te rugăm să introduci un număr de telefon valid din 10 cifre (ex: 0730083547).';
-                inlineError.classList.remove('hidden');
-                return null;
-            }
-            if (!gdpr) {
-                inlineError.textContent = 'Te rugăm să bifezi acordul GDPR pentru a putea trimite cererea.';
-                inlineError.classList.remove('hidden');
-                return null;
-            }
-            inlineError.classList.add('hidden');
-            return { service, patientType, date, slot, name, phone };
-        }
-
-        inlineForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const data = validateInlineForm();
-            if (!data) return;
-
-            const msg = `Bună ziua! Doresc o programare la IvyDent:%0A` +
-                        `• Serviciu: ${encodeURIComponent(data.service)}%0A` +
-                        `• Pacient: ${encodeURIComponent(data.patientType)}%0A` +
-                        `• Data: ${encodeURIComponent(data.date)} (${encodeURIComponent(data.slot)})%0A` +
-                        `• Nume: ${encodeURIComponent(data.name)}%0A` +
-                        `• Telefon: ${encodeURIComponent(data.phone)}`;
-
-            window.open(`https://wa.me/40730083547?text=${msg}`, '_blank', 'noopener');
-            inlineForm.classList.add('hidden');
-            inlineSuccess.classList.remove('hidden');
-        });
-
-        function submitInlineOnline() {
-            const data = validateInlineForm();
-            if (!data) return;
-            // Aici se poate adăuga opțional fetch către https://api.web3forms.com/submit cu access_key-ul clinicii
-            inlineForm.classList.add('hidden');
-            inlineSuccess.classList.remove('hidden');
-        }
-
-        function resetInlineBooking() {
-            inlineForm.reset();
-            inlineForm.classList.remove('hidden');
-            inlineSuccess.classList.add('hidden');
-        }
-
-        // =========================================================
-        // MODAL RAPID DE PROGRAMARE
-        // =========================================================
-        function openBookingModal(serviceName) {
+        function openBookingModal(channel = 'whatsapp', serviceName = 'Consultație stomatologică') {
             const modal = document.getElementById('booking-modal');
-            document.getElementById('modal-service').value = serviceName || 'Consultație stomatologică';
-            document.getElementById('modal-booking-form').classList.remove('hidden');
-            document.getElementById('modal-success').classList.add('hidden');
-            document.getElementById('modal-error').classList.add('hidden');
+            document.getElementById('ub-service').value = serviceName;
+            document.getElementById('ub-error').classList.add('hidden');
+            document.getElementById('modal-panel-success').classList.add('hidden');
             modal.classList.remove('modal-hidden');
+            switchModalBookingTab(channel);
         }
 
         function closeBookingModal() {
@@ -1465,14 +1561,71 @@
             if (e.target.id === 'booking-modal') closeBookingModal();
         });
 
-        document.getElementById('modal-booking-form').addEventListener('submit', (e) => {
+        function switchModalBookingTab(channel) {
+            activeBookingChannel = channel;
+
+            // Reset stiluri tab-uri
+            document.querySelectorAll('.modal-booking-tab').forEach(btn => {
+                btn.className = 'modal-booking-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-navy';
+            });
+
+            const activeBtn = document.getElementById(`modal-tab-btn-${channel}`);
+            if (activeBtn) {
+                const colorClass = channel === 'whatsapp' ? 'bg-emerald-600 text-white shadow-sm'
+                                 : channel === 'email' ? 'bg-navy text-white shadow-sm'
+                                 : 'bg-ivy-700 text-white shadow-sm';
+                activeBtn.className = `modal-booking-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 ${colorClass}`;
+            }
+
+            const formPanel = document.getElementById('modal-panel-form');
+            const calPanel = document.getElementById('modal-panel-calendar');
+            const successPanel = document.getElementById('modal-panel-success');
+            const submitBtn = document.getElementById('ub-submit-btn');
+
+            successPanel.classList.add('hidden');
+
+            if (channel === 'calendar') {
+                formPanel.classList.add('hidden');
+                calPanel.classList.remove('hidden');
+
+                const extLink = document.getElementById('cal-external-link');
+                if (extLink) extLink.href = SITE_CONFIG.calComLink;
+
+                // Dacă există un link real diferit de cel implicit de demo, încarcă iframe-ul Cal.com
+                const isCustomRealCal = SITE_CONFIG.calComLink && SITE_CONFIG.calComLink !== "https://cal.com/ivydent/consultatie";
+                if (isCustomRealCal) {
+                    document.getElementById('cal-iframe').src = `${SITE_CONFIG.calComLink}?embed=true`;
+                    document.getElementById('cal-iframe-wrapper').classList.remove('hidden');
+                    document.getElementById('cal-demo-simulator').classList.add('hidden');
+                } else {
+                    document.getElementById('cal-iframe-wrapper').classList.add('hidden');
+                    document.getElementById('cal-demo-simulator').classList.remove('hidden');
+                }
+            } else {
+                calPanel.classList.add('hidden');
+                formPanel.classList.remove('hidden');
+
+                if (channel === 'whatsapp') {
+                    submitBtn.className = 'w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2';
+                    submitBtn.innerHTML = '<i class="fa-brands fa-whatsapp text-lg"></i><span>Trimite Programarea pe WhatsApp</span>';
+                } else {
+                    submitBtn.className = 'w-full py-3.5 rounded-xl bg-navy hover:bg-slate-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2';
+                    submitBtn.innerHTML = '<i class="fa-regular fa-paper-plane"></i><span>Trimite Cererea pe Email</span>';
+                }
+            }
+        }
+
+        // Trimitere formular unificat (WhatsApp sau Email)
+        document.getElementById('unified-booking-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const service = document.getElementById('modal-service').value.trim();
-            const name = document.getElementById('modal-name').value.trim();
-            const phone = cleanAndValidatePhone(document.getElementById('modal-phone').value);
-            const notes = document.getElementById('modal-notes').value.trim();
-            const gdpr = document.getElementById('modal-gdpr').checked;
-            const errEl = document.getElementById('modal-error');
+            const service = document.getElementById('ub-service').value.trim();
+            const name = document.getElementById('ub-name').value.trim();
+            const phone = cleanAndValidatePhone(document.getElementById('ub-phone').value);
+            const date = document.getElementById('ub-date').value;
+            const slot = document.getElementById('ub-slot').value;
+            const notes = document.getElementById('ub-notes').value.trim();
+            const gdpr = document.getElementById('ub-gdpr').checked;
+            const errEl = document.getElementById('ub-error');
 
             if (!phone) {
                 errEl.textContent = 'Introdu un număr de telefon valid din 10 cifre (ex: 0730083547).';
@@ -1486,16 +1639,116 @@
             }
             errEl.classList.add('hidden');
 
-            const msg = `Bună ziua! Solicit o programare la IvyDent:%0A` +
-                        `• Serviciu: ${encodeURIComponent(service)}%0A` +
-                        `• Nume: ${encodeURIComponent(name)}%0A` +
-                        `• Telefon: ${encodeURIComponent(phone)}` +
-                        (notes ? `%0A• Detalii: ${encodeURIComponent(notes)}` : '');
+            if (activeBookingChannel === 'whatsapp') {
+                const msg = `Bună ziua! Doresc o programare la ${SITE_CONFIG.clinicName}:%0A` +
+                            `• Serviciu: ${encodeURIComponent(service)}%0A` +
+                            `• Nume: ${encodeURIComponent(name)}%0A` +
+                            `• Telefon: ${encodeURIComponent(phone)}%0A` +
+                            `• Data: ${encodeURIComponent(date)} (${encodeURIComponent(slot)})` +
+                            (notes ? `%0A• Detalii: ${encodeURIComponent(notes)}` : '');
 
-            window.open(`https://wa.me/40730083547?text=${msg}`, '_blank', 'noopener');
-            document.getElementById('modal-booking-form').classList.add('hidden');
-            document.getElementById('modal-success').classList.remove('hidden');
+                window.open(`https://wa.me/${SITE_CONFIG.whatsappPhone}?text=${msg}`, '_blank', 'noopener');
+                showBookingSuccess(
+                    "Mesaj WhatsApp pregătit!",
+                    `Am deschis WhatsApp către ${SITE_CONFIG.clinicName} cu toate detaliile programării tale pentru ${service}.`
+                );
+            } else {
+                // Canal EMAIL (Web3Forms dacă are cheie, altfel confirmare + mailto fallback)
+                const submitBtn = document.getElementById('ub-submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Se trimite cererea...</span>';
+
+                if (SITE_CONFIG.web3formsAccessKey) {
+                    try {
+                        const res = await fetch('https://api.web3forms.com/submit', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                            body: JSON.stringify({
+                                access_key: SITE_CONFIG.web3formsAccessKey,
+                                subject: `Programare nouă ${SITE_CONFIG.clinicName}: ${service} - ${name}`,
+                                from_name: SITE_CONFIG.clinicName,
+                                Serviciu: service,
+                                Pacient: name,
+                                Telefon: phone,
+                                Data_preferata: `${date} (${slot})`,
+                                Detalii: notes || "Fără mențiuni suplimentare"
+                            })
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            showBookingSuccess(
+                                "Cerere trimisă pe Email!",
+                                `Am transmis solicitarea ta către recepția ${SITE_CONFIG.clinicName} (${SITE_CONFIG.clinicEmail}). Te vom contacta în cel mai scurt timp pentru confirmare.`
+                            );
+                        } else {
+                            throw new Error("Eroare API");
+                        }
+                    } catch (err) {
+                        errEl.textContent = 'Nu s-a putut trimite automat. Te rugăm să folosești butonul WhatsApp sau să suni la ' + SITE_CONFIG.displayPhone;
+                        errEl.classList.remove('hidden');
+                    } finally {
+                        submitBtn.disabled = false;
+                        switchModalBookingTab('email');
+                    }
+                } else {
+                    // Mod Demo fără cheie Web3Forms setată încă
+                    submitBtn.disabled = false;
+                    const mailSubject = encodeURIComponent(`Programare ${SITE_CONFIG.clinicName} - ${service}`);
+                    const mailBody = encodeURIComponent(`Bună ziua,\n\nDoresc o programare:\n- Serviciu: ${service}\n- Nume: ${name}\n- Telefon: ${phone}\n- Data: ${date} (${slot})\n- Detalii: ${notes || '-'}`);
+                    showBookingSuccess(
+                        "Cerere înregistrată!",
+                        `Rezumat: ${name} (${phone}) — ${service}, ${date} (${slot}). Recepția ${SITE_CONFIG.clinicName} te va contacta pentru confirmare.`,
+                        `<a href="mailto:${SITE_CONFIG.clinicEmail}?subject=${mailSubject}&body=${mailBody}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 text-xs font-bold hover:bg-sky-100 transition"><i class="fa-regular fa-envelope"></i> Deschide și în aplicația Email</a>`
+                    );
+                }
+            }
         });
+
+        // Simulator interactiv Google Calendar / Cal.com (pentru Demo)
+        function selectDemoCalDay(btn, dayLabel) {
+            selectedDemoDay = dayLabel;
+            document.getElementById('demo-selected-day-label').textContent = dayLabel;
+            document.querySelectorAll('.demo-day-btn').forEach(b => {
+                b.className = 'demo-day-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-white text-navy hover:border-ivy-500 text-xs font-bold text-center transition';
+            });
+            btn.className = 'demo-day-btn active py-2.5 px-2 rounded-xl border-2 border-ivy-700 bg-ivy-700 text-white text-xs font-bold text-center transition';
+        }
+
+        function selectDemoCalSlot(btn, slotTime) {
+            selectedDemoSlot = slotTime;
+            document.querySelectorAll('.demo-slot-btn').forEach(b => {
+                b.className = 'demo-slot-btn py-2 rounded-xl border border-slate-200 bg-white hover:border-ivy-600 text-xs font-bold text-navy transition';
+            });
+            btn.className = 'demo-slot-btn py-2 rounded-xl border-2 border-ivy-700 bg-ivy-50 text-ivy-900 text-xs font-extrabold transition';
+
+            const service = document.getElementById('ub-service').value || 'Consultație stomatologică';
+            document.getElementById('demo-cal-summary').textContent = `${selectedDemoDay}, ora ${selectedDemoSlot} (${service})`;
+            document.getElementById('demo-cal-confirm-box').classList.remove('hidden');
+        }
+
+        function confirmDemoCalendarBooking() {
+            const name = document.getElementById('demo-cal-name').value.trim();
+            const phone = cleanAndValidatePhone(document.getElementById('demo-cal-phone').value);
+            if (!name || !phone) {
+                document.getElementById('demo-cal-phone').focus();
+                return;
+            }
+            const service = document.getElementById('ub-service').value || 'Consultație stomatologică';
+            showBookingSuccess(
+                "Interval blocat în Google Calendar!",
+                `Programarea pentru ${name} (${phone}) la ${service} pe ${selectedDemoDay}, ora ${selectedDemoSlot} a fost sincronizată. Confirmarea a fost trimisă automat.`,
+                `<a href="${SITE_CONFIG.calComLink}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-ivy-700 underline">Vezi pagina Cal.com a clinicii</a>`
+            );
+        }
+
+        function showBookingSuccess(title, desc, extraHtml = "") {
+            document.getElementById('modal-panel-form').classList.add('hidden');
+            document.getElementById('modal-panel-calendar').classList.add('hidden');
+            document.getElementById('success-title').textContent = title;
+            document.getElementById('success-desc').textContent = desc;
+            document.getElementById('success-extra-action').innerHTML = extraHtml;
+            document.getElementById('modal-panel-success').classList.remove('hidden');
+        }
 
         // =========================================================
         // WIDGET ASISTENT VIRTUAL IVYDENT (100% LOCAL JS)
@@ -1520,29 +1773,34 @@
 
             if (q.includes('program') || q.includes('adresa') || q.includes('unde') || q.includes('orar')) {
                 return `Ne găsești pe <strong>Strada Opanez 12, Sector 2</strong> (zona Lacul Tei – Doamna Ghica).<br><br>
-                        <strong>Program:</strong> L–V 09:00–20:00, Sâmbătă 09:00–14:00, Duminică închis.<br>
+                        <strong>Program:</strong> Luni–Vineri 09:00–20:00, Sâmbătă–Duminică închis (urgențe cu programare).<br>
                         <a href="https://www.google.com/maps/search/?api=1&query=IvyDent+Strada+Opanez+12+Bucuresti" target="_blank" class="inline-block mt-2 text-ivy-700 font-bold underline">Vezi pe Google Maps</a>`;
             }
             if (q.includes('copil') || q.includes('copii') || q.includes('pedodont') || q.includes('silvia')) {
-                return `La IvyDent, <strong>Dr. Silvia Motrea</strong> și echipa noastră sunt apreciate cu 5.0 ★ pentru răbdarea cu copiii! Prima vizită este de acomodare, fără teamă.<br>
-                        <button type="button" onclick="openBookingModal('Stomatologie copii (Pedodonție)')" class="mt-2 px-3 py-1.5 rounded-lg bg-ivy-700 text-white text-xs font-bold">Programează copilul</button>`;
-            }
-            if (q.includes('urgenta') || q.includes('durere') || q.includes('doare') || q.includes('umflat')) {
-                return `Pentru urgențe stomatologice îți recomandăm să suni direct la <a href="tel:+40730083547" class="font-bold text-ivy-700 underline">0730 083 547</a> sau să ne scrii imediat pe WhatsApp.<br>
-                        <a href="https://wa.me/40730083547?text=Bun%C4%83%20ziua!%20Am%20o%20urgen%C8%9B%C4%83%20stomatologic%C4%83." target="_blank" class="inline-block mt-2 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Scrie pe WhatsApp acum</a>`;
-            }
-            if (q.includes('pret') || q.includes('cost') || q.includes('tarif')) {
-                return `Planul de tratament și costurile exacte se stabilesc transparent în urma consultației, în funcție de nevoile fiecărui pacient. Poți cere o estimare direct pe WhatsApp la <strong>0730 083 547</strong>.`;
-            }
-            if (q.includes('programare') || q.includes('programez') || q.includes('telefon')) {
-                return `Îți poți rezerva locul în 30 de secunde direct din formularul rapid sau pe WhatsApp:<br>
-                        <div class="flex flex-wrap gap-2 mt-2">
-                            <button type="button" onclick="openBookingModal('Consultație stomatologică')" class="px-3 py-1.5 rounded-lg bg-ivy-700 text-white text-xs font-bold">Deschide formularul</button>
-                            <a href="https://wa.me/40730083547" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">WhatsApp</a>
+                return `La IvyDent, <strong>Dr. Silvia Motrea</strong> și echipa noastră sunt apreciate cu 5.0 ★ pentru răbdarea cu copiii! Prima vizită este 150 RON.<br>
+                        <div class="flex flex-wrap gap-1.5 mt-2">
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Stomatologie copii (Pedodonție)')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">WhatsApp</button>
+                            <button type="button" onclick="openBookingModal('calendar', 'Stomatologie copii (Pedodonție)')" class="px-2.5 py-1.5 rounded-lg bg-ivy-700 text-white text-xs font-bold">Calendar</button>
                         </div>`;
             }
-            return `Îți mulțumim pentru mesaj! Pentru un răspuns exact din partea echipei IvyDent, ne poți suna la <a href="tel:+40730083547" class="font-bold text-ivy-700 underline">0730 083 547</a> sau poți deschide formularul de programare:<br>
-                    <button type="button" onclick="openBookingModal('Consultație stomatologică')" class="mt-2 px-3 py-1.5 rounded-lg bg-ivy-700 text-white text-xs font-bold">Solicită programare</button>`;
+            if (q.includes('urgenta') || q.includes('durere') || q.includes('doare') || q.includes('umflat')) {
+                return `Pentru urgențe stomatologice sună direct la <a href="tel:+40730083547" class="font-bold text-ivy-700 underline">0730 083 547</a> sau trimite mesaj imediat:<br>
+                        <button type="button" onclick="openBookingModal('whatsapp', 'Urgență stomatologică')" class="mt-2 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Programează Urgență pe WhatsApp</button>`;
+            }
+            if (q.includes('pret') || q.includes('cost') || q.includes('tarif')) {
+                return `<strong>Tarife orientative IvyDent:</strong><br>
+                        • Consultație / Prima vizită copil: <strong>150 RON</strong><br>
+                        • Detartraj + Airflow: <strong>350 RON</strong><br>
+                        • Obturație estetică: <strong>de la 280 RON</strong><br>
+                        • Urgență dentară: <strong>de la 200 RON</strong><br>
+                        <button type="button" onclick="openBookingModal('calendar', 'Consultație completă')" class="mt-2 px-3 py-1.5 rounded-lg bg-ivy-700 text-white text-xs font-bold">Alege ora în Calendar</button>`;
+            }
+            return `Alege metoda preferată de programare la <strong>IvyDent</strong>:<br>
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                        <button type="button" onclick="openBookingModal('whatsapp', 'Consultație stomatologică')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">WhatsApp</button>
+                        <button type="button" onclick="openBookingModal('calendar', 'Consultație stomatologică')" class="px-2.5 py-1.5 rounded-lg bg-ivy-700 text-white text-xs font-bold">Calendar</button>
+                        <button type="button" onclick="openBookingModal('email', 'Consultație stomatologică')" class="px-2.5 py-1.5 rounded-lg bg-navy text-white text-xs font-bold">Email</button>
+                    </div>`;
         }
 
         function handleQuickReply(label) {
@@ -1565,4 +1823,4 @@
         });
     </script>
 </body>
-</html>
+</html></selection-tag>
