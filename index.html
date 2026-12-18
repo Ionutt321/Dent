@@ -1657,4 +1657,347 @@
 
             const icsContent = [
                 'BEGIN:VCALENDAR',
-                'VERSION:2.0
+                'VERSION:2.0',
+                'PRODID:-//IvyDent//Programare Online//RO',
+                'CALSCALE:GREGORIAN',
+                'METHOD:PUBLISH',
+                'BEGIN:VEVENT',
+                `UID:${uid}`,
+                `DTSTAMP:${dtStamp}`,
+                `DTSTART;TZID=Europe/Bucharest:${dtStart}`,
+                `DTEND;TZID=Europe/Bucharest:${dtEnd}`,
+                `SUMMARY:${escapeICS(summary)}`,
+                `DESCRIPTION:${escapeICS(description)}`,
+                `LOCATION:${escapeICS(SITE_CONFIG.clinicAddress)}`,
+                'BEGIN:VALARM',
+                'TRIGGER:-PT24H',
+                'ACTION:DISPLAY',
+                'DESCRIPTION:Reminder programare IvyDent mâine',
+                'END:VALARM',
+                'BEGIN:VALARM',
+                'TRIGGER:-PT2H',
+                'ACTION:DISPLAY',
+                'DESCRIPTION:Reminder programare IvyDent în 2 ore',
+                'END:VALARM',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `programare-ivydent-${dateClean}.ics`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        // =========================================================
+        // MODAL UNIFICAT DE PROGRAMARE (WHATSAPP + EMAIL + CALENDAR)
+        // =========================================================
+        function openBookingModal(channel = 'whatsapp', serviceName = 'Consultație stomatologică') {
+            const validChannels = ['whatsapp', 'email', 'calendar'];
+            if (!validChannels.includes(channel)) {
+                serviceName = channel || 'Consultație stomatologică';
+                channel = 'whatsapp';
+            }
+
+            const modal = document.getElementById('booking-modal');
+            document.getElementById('ub-service').value = serviceName;
+            document.getElementById('ub-error').classList.add('hidden');
+            document.getElementById('modal-panel-success').classList.add('hidden');
+            modal.classList.remove('modal-hidden');
+            switchModalBookingTab(channel);
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('modal-hidden');
+        }
+
+        document.getElementById('booking-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'booking-modal') closeBookingModal();
+        });
+
+        function switchModalBookingTab(channel) {
+            activeBookingChannel = channel;
+
+            document.querySelectorAll('.modal-booking-tab').forEach(btn => {
+                btn.className = 'modal-booking-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-navy';
+            });
+
+            const activeBtn = document.getElementById(`modal-tab-btn-${channel}`);
+            if (activeBtn) {
+                const colorClass = channel === 'whatsapp' ? 'bg-emerald-600 text-white shadow-sm'
+                                 : channel === 'email' ? 'bg-navy text-white shadow-sm'
+                                 : 'bg-ivy-700 text-white shadow-sm';
+                activeBtn.className = `modal-booking-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 ${colorClass}`;
+            }
+
+            const modalBox = document.querySelector('#booking-modal > div');
+            const formPanel = document.getElementById('modal-panel-form');
+            const calPanel = document.getElementById('modal-panel-calendar');
+            const successPanel = document.getElementById('modal-panel-success');
+            const submitBtn = document.getElementById('ub-submit-btn');
+
+            successPanel.classList.add('hidden');
+
+            if (channel === 'calendar') {
+                if (modalBox) {
+                    modalBox.classList.remove('max-w-xl');
+                    modalBox.classList.add('max-w-2xl');
+                }
+                formPanel.classList.add('hidden');
+                calPanel.classList.remove('hidden');
+
+                const extLink = document.getElementById('cal-external-link');
+                if (extLink) extLink.href = SITE_CONFIG.calComLink;
+
+                const isCustomRealCal = SITE_CONFIG.calComLink && SITE_CONFIG.calComLink !== "https://cal.com/ivydent/consultatie";
+                if (isCustomRealCal) {
+                    const iframeWrapper = document.getElementById('cal-iframe-wrapper');
+                    const calIframe = document.getElementById('cal-iframe');
+                    if (iframeWrapper) iframeWrapper.classList.remove('hidden');
+                    if (calIframe && !calIframe.dataset.loaded) {
+                        const separator = SITE_CONFIG.calComLink.includes('?') ? '&' : '?';
+                        calIframe.src = `${SITE_CONFIG.calComLink}${separator}embed=true&layout=month_view`;
+                        calIframe.dataset.loaded = "true";
+                    }
+                    document.getElementById('cal-demo-simulator').classList.add('hidden');
+                } else {
+                    document.getElementById('cal-iframe-wrapper').classList.add('hidden');
+                    document.getElementById('cal-demo-simulator').classList.remove('hidden');
+                }
+            } else {
+                if (modalBox) {
+                    modalBox.classList.remove('max-w-2xl');
+                    modalBox.classList.add('max-w-xl');
+                }
+                calPanel.classList.add('hidden');
+                formPanel.classList.remove('hidden');
+
+                if (channel === 'whatsapp') {
+                    submitBtn.className = 'w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2';
+                    submitBtn.innerHTML = '<i class="fa-brands fa-whatsapp text-lg"></i><span>Trimite Programarea pe WhatsApp</span>';
+                } else {
+                    submitBtn.className = 'w-full py-3.5 rounded-xl bg-navy hover:bg-slate-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2';
+                    submitBtn.innerHTML = '<i class="fa-regular fa-paper-plane"></i><span>Trimite Cererea pe Email</span>';
+                }
+            }
+        }
+
+        // Trimitere formular unificat (WhatsApp sau Email) + Butoane Reminder Calendar
+        document.getElementById('unified-booking-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const service = document.getElementById('ub-service').value.trim();
+            const name = document.getElementById('ub-name').value.trim();
+            const phone = cleanAndValidatePhone(document.getElementById('ub-phone').value);
+            const date = document.getElementById('ub-date').value;
+            const slot = document.getElementById('ub-slot').value;
+            const notes = document.getElementById('ub-notes').value.trim();
+            const gdpr = document.getElementById('ub-gdpr').checked;
+            const errEl = document.getElementById('ub-error');
+
+            if (!phone) {
+                errEl.textContent = 'Introdu un număr de telefon valid din 10 cifre (ex: 0730083547).';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (!gdpr) {
+                errEl.textContent = 'Te rugăm să accepți termenii GDPR.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+
+            const reminderHtml = buildReminderButtonsHtml({ service, name, phone, date, slot, notes });
+
+            if (activeBookingChannel === 'whatsapp') {
+                const msg = `Bună ziua! Doresc o programare la ${SITE_CONFIG.clinicName}:%0A` +
+                            `• Serviciu: ${encodeURIComponent(service)}%0A` +
+                            `• Nume: ${encodeURIComponent(name)}%0A` +
+                            `• Telefon: ${encodeURIComponent(phone)}%0A` +
+                            `• Data: ${encodeURIComponent(date)} (${encodeURIComponent(slot)})` +
+                            (notes ? `%0A• Detalii: ${encodeURIComponent(notes)}` : '');
+
+                window.open(`https://wa.me/${SITE_CONFIG.whatsappPhone}?text=${msg}`, '_blank', 'noopener');
+                showBookingSuccess(
+                    "Mesaj WhatsApp pregătit!",
+                    `Am deschis WhatsApp către ${SITE_CONFIG.clinicName} cu toate detaliile programării tale pentru ${service}.`,
+                    reminderHtml
+                );
+            } else {
+                const submitBtn = document.getElementById('ub-submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Se trimite cererea...</span>';
+
+                if (SITE_CONFIG.web3formsAccessKey) {
+                    try {
+                        const res = await fetch('https://api.web3forms.com/submit', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                            body: JSON.stringify({
+                                access_key: SITE_CONFIG.web3formsAccessKey,
+                                subject: `Programare nouă ${SITE_CONFIG.clinicName}: ${service} - ${name}`,
+                                from_name: SITE_CONFIG.clinicName,
+                                Serviciu: service,
+                                Pacient: name,
+                                Telefon: phone,
+                                Data_preferata: `${date} (${slot})`,
+                                Detalii: notes || "Fără mențiuni suplimentare"
+                            })
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            showBookingSuccess(
+                                "Cerere trimisă pe Email!",
+                                `Am transmis solicitarea ta către recepția ${SITE_CONFIG.clinicName}. Te vom contacta în cel mai scurt timp pentru confirmare.`,
+                                reminderHtml
+                            );
+                        } else {
+                            throw new Error("Eroare API");
+                        }
+                    } catch (err) {
+                        errEl.textContent = 'Nu s-a putut trimite automat. Te rugăm să folosești butonul WhatsApp sau să suni la ' + SITE_CONFIG.displayPhone;
+                        errEl.classList.remove('hidden');
+                    } finally {
+                        submitBtn.disabled = false;
+                        if (document.getElementById('modal-panel-success').classList.contains('hidden')) {
+                            switchModalBookingTab('email');
+                        }
+                    }
+                } else {
+                    submitBtn.disabled = false;
+                    const mailSubject = encodeURIComponent(`Programare ${SITE_CONFIG.clinicName} - ${service}`);
+                    const mailBody = encodeURIComponent(`Bună ziua,\n\nDoresc o programare:\n- Serviciu: ${service}\n- Nume: ${name}\n- Telefon: ${phone}\n- Data: ${date} (${slot})\n- Detalii: ${notes || '-'}`);
+                    const mailFallbackBtn = `<div class="mb-2"><a href="mailto:${SITE_CONFIG.clinicEmail}?subject=${mailSubject}&body=${mailBody}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 text-xs font-bold hover:bg-sky-100 transition"><i class="fa-regular fa-envelope"></i> Deschide și în aplicația Email</a></div>`;
+                    showBookingSuccess(
+                        "Cerere înregistrată!",
+                        `Rezumat: ${name} (${phone}) — ${service}, ${date} (${slot}). Recepția ${SITE_CONFIG.clinicName} te va contacta pentru confirmare.`,
+                        mailFallbackBtn + reminderHtml
+                    );
+                }
+            }
+        });
+
+        // Simulator interactiv Google Calendar (fallback dacă lipsește link-ul Cal.com)
+        function selectDemoCalDay(btn, dayLabel) {
+            selectedDemoDay = dayLabel;
+            document.getElementById('demo-selected-day-label').textContent = dayLabel;
+            document.querySelectorAll('.demo-day-btn').forEach(b => {
+                b.className = 'demo-day-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-white text-navy hover:border-ivy-500 text-xs font-bold text-center transition';
+            });
+            btn.className = 'demo-day-btn active py-2.5 px-2 rounded-xl border-2 border-ivy-700 bg-ivy-700 text-white text-xs font-bold text-center transition';
+        }
+
+        function selectDemoCalSlot(btn, slotTime) {
+            selectedDemoSlot = slotTime;
+            document.querySelectorAll('.demo-slot-btn').forEach(b => {
+                b.className = 'demo-slot-btn py-2 rounded-xl border border-slate-200 bg-white hover:border-ivy-600 text-xs font-bold text-navy transition';
+            });
+            btn.className = 'demo-slot-btn py-2 rounded-xl border-2 border-ivy-700 bg-ivy-50 text-ivy-900 text-xs font-extrabold transition';
+
+            const service = document.getElementById('ub-service').value || 'Consultație stomatologică';
+            document.getElementById('demo-cal-summary').textContent = `${selectedDemoDay}, ora ${selectedDemoSlot} (${service})`;
+            document.getElementById('demo-cal-confirm-box').classList.remove('hidden');
+        }
+
+        function confirmDemoCalendarBooking() {
+            const name = document.getElementById('demo-cal-name').value.trim();
+            const phone = cleanAndValidatePhone(document.getElementById('demo-cal-phone').value);
+            if (!name || !phone) {
+                document.getElementById('demo-cal-phone').focus();
+                return;
+            }
+            const service = document.getElementById('ub-service').value || 'Consultație stomatologică';
+            showBookingSuccess(
+                "Interval blocat în Google Calendar!",
+                `Programarea pentru ${name} (${phone}) la ${service} pe ${selectedDemoDay}, ora ${selectedDemoSlot} a fost sincronizată.`,
+                `<a href="${SITE_CONFIG.calComLink}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-ivy-700 underline">Vezi pagina Cal.com a clinicii</a>`
+            );
+        }
+
+        function showBookingSuccess(title, desc, extraHtml = "") {
+            document.getElementById('modal-panel-form').classList.add('hidden');
+            document.getElementById('modal-panel-calendar').classList.add('hidden');
+            document.getElementById('success-title').textContent = title;
+            document.getElementById('success-desc').textContent = desc;
+            document.getElementById('success-extra-action').innerHTML = extraHtml;
+            document.getElementById('modal-panel-success').classList.remove('hidden');
+        }
+
+        // =========================================================
+        // WIDGET ASISTENT VIRTUAL IVYDENT (100% LOCAL JS)
+        // =========================================================
+        function toggleChatWidget() {
+            document.getElementById('chat-panel').classList.toggle('chat-closed');
+        }
+
+        function appendChatBubble(htmlContent, isUser = false) {
+            const box = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = isUser
+                ? 'bg-ivy-700 text-white rounded-2xl rounded-tr-sm p-3 ml-auto max-w-[85%] shadow-sm'
+                : 'bg-white border border-slate-200 rounded-2xl rounded-tl-sm p-3 text-slate-700 shadow-sm max-w-[92%]';
+            div.innerHTML = htmlContent;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function generateLocalBotReply(text) {
+            const q = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+            if (q.includes('program') || q.includes('adresa') || q.includes('unde') || q.includes('orar')) {
+                return `Ne găsești pe <strong>Strada Opanez 12, Sector 2</strong> (zona Lacul Tei – Doamna Ghica).<br><br>
+                        <strong>Program:</strong> Luni–Vineri 09:00–20:00, Sâmbătă–Duminică închis (urgențe cu programare).<br>
+                        <a href="https://www.google.com/maps/search/?api=1&query=IvyDent+Strada+Opanez+12+Bucuresti" target="_blank" class="inline-block mt-2 text-ivy-700 font-bold underline">Vezi pe Google Maps</a>`;
+            }
+            if (q.includes('copil') || q.includes('copii') || q.includes('pedodont') || q.includes('silvia')) {
+                return `La IvyDent, <strong>Dr. Silvia Motrea</strong> și echipa noastră sunt apreciate cu 5.0 ★ pentru răbdarea cu copiii! Prima vizită este 150 RON.<br>
+                        <div class="flex flex-wrap gap-1.5 mt-2">
+                            <button type="button" onclick="openBookingModal('whatsapp', 'Stomatologie copii (Pedodonție)')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">WhatsApp</button>
+                            <button type="button" onclick="openBookingModal('calendar', 'Stomatologie copii (Pedodonție)')" class="px-2.5 py-1.5 rounded-lg bg-ivy-700 text-white text-xs font-bold">Calendar</button>
+                        </div>`;
+            }
+            if (q.includes('urgenta') || q.includes('durere') || q.includes('doare') || q.includes('umflat')) {
+                return `Pentru urgențe stomatologice sună direct la <a href="tel:+40730083547" class="font-bold text-ivy-700 underline">0730 083 547</a> sau trimite mesaj imediat:<br>
+                        <button type="button" onclick="openBookingModal('whatsapp', 'Urgență stomatologică')" class="mt-2 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Programează Urgență pe WhatsApp</button>`;
+            }
+            if (q.includes('pret') || q.includes('cost') || q.includes('tarif')) {
+                return `<strong>Tarife orientative IvyDent:</strong><br>
+- Consultație / Prima vizită copil: <strong>150 RON</strong><br>
+- Detartraj + Airflow: <strong>350 RON</strong><br>
+- Obturație estetică: <strong>de la 280 RON</strong><br>
+- Urgență dentară: <strong>de la 200 RON</strong><br>
+                        <button type="button" onclick="openBookingModal('calendar', 'Consultație completă')" class="mt-2 px-3 py-1.5 rounded-lg bg-ivy-700 text-white text-xs font-bold">Alege ora în Calendar</button>`;
+            }
+            return `Alege metoda preferată de programare la <strong>IvyDent</strong>:<br>
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                        <button type="button" onclick="openBookingModal('whatsapp', 'Consultație stomatologică')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">WhatsApp</button>
+                        <button type="button" onclick="openBookingModal('calendar', 'Consultație stomatologică')" class="px-2.5 py-1.5 rounded-lg bg-ivy-700 text-white text-xs font-bold">Calendar</button>
+                        <button type="button" onclick="openBookingModal('email', 'Consultație stomatologică')" class="px-2.5 py-1.5 rounded-lg bg-navy text-white text-xs font-bold">Email</button>
+                    </div>`;
+        }
+
+        function handleQuickReply(label) {
+            appendChatBubble(escapeHtml(label), true);
+            setTimeout(() => {
+                appendChatBubble(generateLocalBotReply(label), false);
+            }, 250);
+        }
+
+        document.getElementById('chat-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            appendChatBubble(escapeHtml(text), true);
+            input.value = '';
+            setTimeout(() => {
+                appendChatBubble(generateLocalBotReply(text), false);
+            }, 300);
+        });
+    </script>
+</body>
+</html>
